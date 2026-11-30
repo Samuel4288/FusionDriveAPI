@@ -1672,3 +1672,193 @@ components:
         error:
           type: string
           description: Error message
+
+  /FetchInventoryProjects:
+    post:
+      summary: Get inventory projects by date range
+      description: |
+        Returns the slabs assigned to projects between DateFrom and DateTo.
+
+        **Date rules:**
+        - DateFrom and DateTo are required
+        - Format must be YYYY-MM-DD (e.g. 2026-11-30)
+        - Must be a real date (2026-02-30 is rejected)
+        - DateFrom cannot be after DateTo (e.g. DateFrom = tomorrow and DateTo = today returns an error)
+        - DateFrom and DateTo can be the same day
+
+        **Example curl command:**
+        ```
+        curl -X POST https://fusiondriveapi.samuel-63b.workers.dev/LoadInventoryProjects -H "Content-Type: application/x-www-form-urlencoded" -d "LicenseID=myLicense&Password=myPassword&DateFrom=2026-11-01&DateTo=2026-11-30"
+        ```
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+                - LicenseID
+                - Password
+                - DateFrom
+                - DateTo
+              properties:
+                LicenseID:
+                  type: string
+                  description: License identifier
+                Password:
+                  type: string
+                  description: Authentication password
+                DateFrom:
+                  type: string
+                  format: date
+                  pattern: '^\d{4}-\d{2}-\d{2}$'
+                  example: "2026-11-01"
+                  description: Start date (YYYY-MM-DD). Must be on or before DateTo
+                DateTo:
+                  type: string
+                  format: date
+                  pattern: '^\d{4}-\d{2}-\d{2}$'
+                  example: "2026-11-30"
+                  description: End date (YYYY-MM-DD). Must be on or after DateFrom
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  itemprojects:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        SlabID:
+                          type: integer
+                        BlockName:
+                          type: string
+                        Reference:
+                          type: string
+                        Width:
+                          type: number
+                        Height:
+                          type: number
+                        ParentSlabID:
+                          type: integer
+                        IsRemnant:
+                          type: boolean
+                        Status:
+                          type: string
+                        TypeName:
+                          type: string
+                        StoneName:
+                          type: string
+                        ClassName:
+                          type: string
+                        ThicknessReal:
+                          type: number
+                        ProjectID:
+                          type: integer
+                        WarehouseName:
+                          type: string
+                        SlabArea:
+                          type: number
+                        SlabWaste:
+                          type: number
+        '400':
+          description: |
+            Missing or invalid parameters. Possible errors:
+            - DateFrom is required (format YYYY-MM-DD, e.g. 2026-11-30)
+            - DateFrom has a wrong format: "30-11-2026". Expected YYYY-MM-DD, e.g. 2026-11-30
+            - DateFrom is not a valid date: "2026-02-30"
+            - DateFrom (2026-12-01) cannot be after DateTo (2026-11-30)
+            (the same messages apply to DateTo)
+        '500':
+          description: Server error
+
+  /FetchMatchProjects:
+    post:
+      summary: Get match projects by date range
+      description: |
+        Returns the matched projects between DateFrom and DateTo.
+
+        **Date rules:**
+        - DateFrom and DateTo are required
+        - Format must be YYYY-MM-DD (e.g. 2026-11-30)
+        - Must be a real date (2026-02-30 is rejected)
+        - DateFrom cannot be after DateTo (e.g. DateFrom = tomorrow and DateTo = today returns an error)
+        - DateFrom and DateTo can be the same day
+
+        **Example curl command:**
+        ```
+        curl -X POST https://fusiondriveapi.samuel-63b.workers.dev/LoadMatchProjects -H "Content-Type: application/x-www-form-urlencoded" -d "LicenseID=myLicense&Password=myPassword&DateFrom=2026-11-01&DateTo=2026-11-30"
+        ```
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+                - LicenseID
+                - Password
+                - DateFrom
+                - DateTo
+              properties:
+                LicenseID:
+                  type: string
+                  description: License identifier
+                Password:
+                  type: string
+                  description: Authentication password
+                DateFrom:
+                  type: string
+                  format: date
+                  pattern: '^\d{4}-\d{2}-\d{2}$'
+                  example: "2026-11-01"
+                  description: Start date (YYYY-MM-DD). Must be on or before DateTo
+                DateTo:
+                  type: string
+                  format: date
+                  pattern: '^\d{4}-\d{2}-\d{2}$'
+                  example: "2026-11-30"
+                  description: End date (YYYY-MM-DD). Must be on or after DateFrom
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  itemprojects:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        ID:
+                          type: integer
+                        ProjectID:
+                          type: integer
+                        ProjectName:
+                          type: string
+                        CustomerName:
+                          type: string
+                        TotalArea:
+                          type: number
+                        StoneTypeName:
+                          type: string
+                        Sign:
+                          type: string
+        '400':
+          description: |
+            Missing or invalid parameters. Possible errors:
+            - DateFrom is required (format YYYY-MM-DD, e.g. 2026-11-30)
+            - DateFrom has a wrong format: "30-11-2026". Expected YYYY-MM-DD, e.g. 2026-11-30
+            - DateFrom is not a valid date: "2026-02-30"
+            - DateFrom (2026-12-01) cannot be after DateTo (2026-11-30)
+            (the same messages apply to DateTo)
+        '500':
+          description: Server error
+
+          
