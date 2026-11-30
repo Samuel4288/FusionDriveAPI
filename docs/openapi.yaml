@@ -1664,7 +1664,7 @@ paths:
         '500':
           description: Server error
           
-  /FetchInventoryProjects:
+  /LoadInventoryProjects:
     post:
       summary: Get inventory projects by date range
       description: |
@@ -1767,7 +1767,7 @@ paths:
         '500':
           description: Server error
 
-  /FetchMatchProjects:
+  /LoadMatchProjects:
     post:
       summary: Get match projects by date range
       description: |
@@ -1853,13 +1853,13 @@ paths:
           description: Server error
 
 
- components:
-  schemas:
-    Error:
-      type: object
-      properties:
-        error:
-          type: string
-          description: Error message         
+  components:
+    schemas:
+      Error:
+        type: object
+        properties:
+          error:
+            type: string
+            description: Error message         
 
           
