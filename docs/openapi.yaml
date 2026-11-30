@@ -1856,9 +1856,9 @@ components:
   schemas:
     Error:
       type: object
-        properties:
-          error:
-            type: string
-            description: Error message         
+      properties:
+        error:
+          type: string
+          description: Error message         
 
           
